@@ -152,6 +152,14 @@
 	|<p class='pre' id='d-text'></p>
 	|<h2>Переписка</h2>
 	|<div id='d-msgs'></div>
+	|<div id='d-reply' hidden>
+	|<h2>Ваш ответ</h2>
+	|<form id='f-reply'>
+	|<textarea id='rp-text' required maxlength='10000' placeholder='Напишите ответ по заявке'></textarea>
+	|<div class='row'><button type='submit'>Отправить ответ</button></div>
+	|</form>
+	|<div id='m-reply'></div>
+	|</div>
 	|</section>
 	|
 	|</main>
@@ -264,12 +272,14 @@
 	|  if(r.ok){$('n-subj').value='';$('n-text').value='';showList();msg('m-new','Заявка '+r.data.number+' принята.',true)}
 	|  else msg('m-new',r.data.message||'Не удалось отправить заявку.')})};
 	|
-	|function showDetail(number){
-	| views('v-det');
+	|var cur=null;
+	|function showDetail(number,note){
+	| cur=number;views('v-det');msg('m-reply');$('d-reply').hidden=true;
 	| $('d-title').textContent='Заявка '+number;$('d-meta').textContent='';$('d-text').textContent='';clear($('d-msgs'));
 	| api('GET','requests/'+encodeURIComponent(number)).then(function(r){
 	|  if(!r.ok){$('d-text').textContent=r.data.message||'Не удалось загрузить заявку.';return}
 	|  var q=r.data;
+	|  $('d-reply').hidden=!!q.done;if(note)msg('m-reply',note,true);
 	|  $('d-title').textContent='Заявка '+q.number+': '+q.subject;
 	|  $('d-meta').textContent='Создана '+q.date+' / статус: '+q.status;
 	|  $('d-text').textContent=q.text;
@@ -279,6 +289,10 @@
 	|   d.appendChild(el('small',null,(m.outgoing?'Поддержка':'Вы')+', '+m.date));d.appendChild(document.createTextNode(m.text));box.appendChild(d)})})
 	|}
 	|$('b-back').onclick=showList;
+	|$('f-reply').onsubmit=function(e){e.preventDefault();var f=this;if(!cur)return;busy(f,true);
+	| api('POST','requests/'+encodeURIComponent(cur)+'/reply',{text:$('rp-text').value}).then(function(r){busy(f,false);
+	|  if(r.ok){$('rp-text').value='';showDetail(cur,'Ответ отправлен. Статус заявки: '+r.data.status+'.')}
+	|  else msg('m-reply',r.data.message||'Не удалось отправить ответ.')})};
 	|
 	|var q=new URLSearchParams(location.search);
 	|if(q.get('token')){setToken(null);views('v-pass')}

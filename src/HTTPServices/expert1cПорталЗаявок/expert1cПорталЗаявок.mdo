@@ -217,4 +217,21 @@
       <handler>ОрганизацияPOST</handler>
     </methods>
   </urlTemplates>
+  <urlTemplates uuid="73149358-6603-47d6-8d8f-cffe2ec3416d">
+    <name>ЗаявкаОтвет</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ответ участника по заявке</value>
+    </synonym>
+    <template>/api/requests/{Number}/reply</template>
+    <methods uuid="70b74331-d2f6-415d-b44c-a2f20ec2e3f3">
+      <name>POST</name>
+      <synonym>
+        <key>ru</key>
+        <value>POST</value>
+      </synonym>
+      <httpMethod>POST</httpMethod>
+      <handler>ЗаявкаОтветPOST</handler>
+    </methods>
+  </urlTemplates>
 </mdclass:HTTPService>
