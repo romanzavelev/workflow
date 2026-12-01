@@ -98,8 +98,8 @@
 	|<h2>Вход через MAX</h2>
 	|<ol>
 	|<li>Откройте бота: <a id='max-link' target='_blank' rel='noopener noreferrer'>открыть в MAX</a></li>
-	|<li>Нажмите в боте «Начать».</li>
-	|<li>Отправьте боту этот код: <b id='max-code' style='font-size:22px;letter-spacing:2px'></b></li>
+	|<li>Если бот запускается впервые, нажмите в нём «Начать».</li>
+	|<li>Отправьте боту сообщением этот код: <b id='max-code' style='font-size:22px;letter-spacing:2px'></b></li>
 	|</ol>
 	|<p class='muted' id='max-wait'>Ожидаем подтверждения. Ссылка действует 10 минут.</p>
 	|<div id='m-max'></div>
