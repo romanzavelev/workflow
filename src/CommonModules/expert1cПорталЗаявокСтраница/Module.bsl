@@ -251,7 +251,7 @@
 	|  return r.data})
 	|}
 	|
-	|function statusEl(s,done){var c='st';if(done)c+=' done';else if(s==='Получен ответ')c+=' ans';return el('span',c,s)}
+	|function statusEl(s,done){var c='st';if(done)c+=' done';else if(s==='Ответ отправлен')c+=' ans';return el('span',c,s)}
 	|
 	|function showList(){
 	| views('v-app');msg('m-new');loadMe();

@@ -379,4 +379,25 @@
     <fullTextSearch>DontUse</fullTextSearch>
     <dataHistory>DontUse</dataHistory>
   </attributes>
+  <attributes uuid="946db763-c737-4973-86bd-7f8e69eeb22d">
+    <name>ПодсказкаКонтрагента</name>
+    <synonym>
+      <key>ru</key>
+      <value>Подсказка по контрагенту (кандидаты по названию организации)</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Заполняется автоматически, если контрагента по названию не нашли однозначно. Выберите контрагента в поле «Контрагент» вручную.</value>
+    </toolTip>
+    <multiLine>true</multiLine>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
 </mdclass:Catalog>
