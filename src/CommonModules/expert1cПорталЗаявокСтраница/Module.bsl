@@ -180,7 +180,8 @@
 	|  return r.text().then(function(tx){
 	|   var d={};try{d=JSON.parse(tx);if(!d||typeof d!=='object')d={}}catch(e){d={}}
 	|   if(r.status===401&&T&&path!=='login'){setToken(null);views('v-auth');msg('m-auth','Сессия истекла. Войдите снова.')}
-	|   if(!r.ok&&!d.message){d.message='Не удалось выполнить запрос (код '+r.status+'). Повторите позже.'}
+	|   /* ОТЛАДКА: показываем начало тела ответа; убрать перед публикацией в интернете */
+	|   if(!r.ok&&!d.message){d.message='Сервер ответил ошибкой (HTTP '+r.status+')'+(tx?': '+tx.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,400):'.')}
 	|   return {ok:r.ok,status:r.status,data:d}})
 	| },function(){return {ok:false,status:0,data:{message:'Нет связи с сервером. Повторите позже.'}}})
 	|}
