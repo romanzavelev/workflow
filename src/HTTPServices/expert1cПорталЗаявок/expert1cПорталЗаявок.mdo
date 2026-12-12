@@ -234,4 +234,21 @@
       <handler>ЗаявкаОтветPOST</handler>
     </methods>
   </urlTemplates>
+  <urlTemplates uuid="d2876266-c10f-480b-806a-7eaa0723fe82">
+    <name>Выход</name>
+    <synonym>
+      <key>ru</key>
+      <value>Выход (завершение сессии)</value>
+    </synonym>
+    <template>/api/logout</template>
+    <methods uuid="5d915e85-0ec0-4add-92ac-9e80a7f50fa4">
+      <name>POST</name>
+      <synonym>
+        <key>ru</key>
+        <value>POST</value>
+      </synonym>
+      <httpMethod>POST</httpMethod>
+      <handler>ВыходPOST</handler>
+    </methods>
+  </urlTemplates>
 </mdclass:HTTPService>
