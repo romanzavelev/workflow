@@ -4439,6 +4439,7 @@
   <constants>Constant.АдресатСистемыПоддержки</constants>
   <constants>Constant.ИсполнительЗадачиПоУмолчанию</constants>
   <constants>Constant.expert1cАдресПортала</constants>
+  <constants>Constant.expert1cАдресВебКлиента</constants>
   <constants>Constant.expert1cМаксНикБота</constants>
   <constants>Constant.expert1cМаксТокенБота</constants>
   <constants>Constant.expert1cМаксСекретВебхука</constants>
@@ -5002,6 +5003,7 @@
   <catalogs>Catalog.СерверныеСообщенияСВД</catalogs>
   <catalogs>Catalog.СтатусЗадачНаВыполнение</catalogs>
   <catalogs>Catalog.expert1cУчастникиПортала</catalogs>
+  <catalogs>Catalog.expert1cСотрудникиМакс</catalogs>
   <catalogs>Catalog.СерверыДокументооборота</catalogs>
   <catalogs>Catalog.СертификатыКлючейЭлектроннойПодписиИШифрования</catalogs>
   <catalogs>Catalog.СканированныеДокументыДляПередачиВЭлектронномВиде</catalogs>

@@ -10,13 +10,33 @@
 //
 Функция ТекстСтраницы() Экспорт
 
-	Возврат ЗаголовокИСтили() + ТелоИСкрипт();
+	Возврат СтрЗаменить(ЗаголовокИСтили() + ТелоИСкрипт(), "{STAFF_URL}", АдресВебКлиентаДляСтраницы());
 
 КонецФункции
 
 #КонецОбласти
 
 #Область СлужебныеПроцедурыИФункции
+
+// Адрес веб-клиента 1С из константы. В текст страницы попадает только безопасный https-адрес.
+Функция АдресВебКлиентаДляСтраницы()
+
+	УстановитьПривилегированныйРежим(Истина);
+	Адрес = СокрЛП(Константы.expert1cАдресВебКлиента.Получить());
+	Если НЕ СтрНачинаетсяС(Адрес, "https://") Тогда
+		Возврат "";
+	КонецЕсли;
+
+	Допустимые = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./_:-";
+	Для Индекс = 1 По СтрДлина(Адрес) Цикл
+		Если СтрНайти(Допустимые, Сред(Адрес, Индекс, 1)) = 0 Тогда
+			Возврат "";
+		КонецЕсли;
+	КонецЦикла;
+
+	Возврат Адрес;
+
+КонецФункции
 
 Функция ЗаголовокИСтили()
 
@@ -62,6 +82,7 @@
 	|.pre{white-space:pre-wrap;word-break:break-word}
 	|.muted{color:#5b6775}
 	|[hidden]{display:none!important}
+	|header a{color:#fff;opacity:.9;font-size:14px;margin-right:14px;text-decoration:underline}
 	|</style>";
 
 	Возврат Текст;
@@ -73,7 +94,7 @@
 	Текст =
 	"</head>
 	|<body>
-	|<header><h1>Заявки в поддержку</h1><div><span id='who'></span> <button class='sec' id='btn-out' hidden>Выйти</button></div></header>
+	|<header><h1>Заявки в поддержку</h1><div><a id='staff-link' hidden>Для сотрудников</a><span id='who'></span> <button class='sec' id='btn-out' hidden>Выйти</button></div></header>
 	|<main>
 	|
 	|<section id='v-auth' class='card' hidden>
@@ -168,6 +189,7 @@
 	|var B=location.pathname.replace(/index\/?$/,'').replace(/\/?$/,'/');
 	|var T=null;
 	|try{T=sessionStorage.getItem('pt')}catch(e){}
+	|var SU='{STAFF_URL}';if(/^https:\/\/[A-Za-z0-9.\/_:-]+$/.test(SU)){var sl=document.getElementById('staff-link');sl.href=SU;sl.hidden=false}
 	|function $(i){return document.getElementById(i)}
 	|function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 	|function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}

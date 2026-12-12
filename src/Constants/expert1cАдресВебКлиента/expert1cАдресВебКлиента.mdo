@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Constant xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="3bc54089-e481-43f1-ad60-de4cfcc21c7d">
+  <producedTypes>
+    <managerType typeId="ffd686a7-82ea-4219-89dd-da5c1df63870" valueTypeId="9da071a5-1f3c-49df-8724-bb949d1a40d6"/>
+    <valueManagerType typeId="8d1684a6-5eba-40b4-9638-37722db6aaa8" valueTypeId="4857577a-eb7d-472e-8f8f-7d4ce1b84b65"/>
+    <valueKeyType typeId="25c823a7-cd7e-462e-be5b-f344343fce7c" valueTypeId="5b03c515-21b7-4844-b058-3146b454f770"/>
+  </producedTypes>
+  <name>expert1cАдресВебКлиента</name>
+  <synonym>
+    <key>ru</key>
+    <value>Адрес веб-клиента 1С для сотрудников (публичный URL)</value>
+  </synonym>
+  <type>
+    <types>String</types>
+    <stringQualifiers>
+      <length>200</length>
+    </stringQualifiers>
+  </type>
+  <useStandardCommands>true</useStandardCommands>
+  <minValue xsi:type="core:UndefinedValue"/>
+  <maxValue xsi:type="core:UndefinedValue"/>
+  <dataLockControlMode>Managed</dataLockControlMode>
+</mdclass:Constant>

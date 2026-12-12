@@ -24,6 +24,8 @@
   <content>CommonModule.млкПодпискиНаСобытия</content>
   <content>DataProcessor.expert1cОбработкаЗаявок</content>
   <content>Catalog.expert1cУчастникиПортала</content>
+  <content>Catalog.expert1cСотрудникиМакс</content>
+  <content>Constant.expert1cАдресВебКлиента</content>
   <content>Constant.expert1cАдресПортала</content>
   <content>CommonModule.expert1cПорталЗаявок</content>
   <content>CommonModule.expert1cПорталЗаявокСтраница</content>
