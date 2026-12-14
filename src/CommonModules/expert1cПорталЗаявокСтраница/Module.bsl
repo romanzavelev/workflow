@@ -818,24 +818,30 @@
 	|.pre{white-space:pre-wrap;word-break:break-word}
 	|.muted{color:#5b6775}
 	|[hidden]{display:none!important}
+	|header button{min-height:34px;padding:6px 14px}
 	|header a{color:#fff;opacity:.9;font-size:14px;margin-right:14px;text-decoration:underline}
 	|header{flex-wrap:wrap}
 	|.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:0}
-	|.opts{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:14px 0 18px}
+	|.opts{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:14px 0 0}
 	|button.wide{width:100%;min-height:46px;font-weight:600}
 	|button.link{min-height:0;font-size:14px}
 	|.or{display:flex;align-items:center;gap:12px;color:#5b6775;font-size:13px;margin:18px 0}
 	|.or:before,.or:after{content:'';flex:1;border-top:1px solid #e0e6ee}
 	|.sub{margin:0 0 14px;color:#5b6775}
-	|#v-auth,#v-pass,#v-org{max-width:440px;margin-left:auto;margin-right:auto}
+	|#v-max ol{padding-left:20px;margin:0 0 14px}
+	|#v-max li{margin:8px 0}
+	|#v-det .tabs{display:none}
+	|#v-auth,#v-pass,#v-org,#v-max{max-width:440px;margin-left:auto;margin-right:auto}
 	|a.big{display:block;text-align:center;padding:14px 16px;border-radius:8px;background:#1f4e8c;color:#fff;font-size:17px;text-decoration:none;margin:4px 0 12px}
 	|.code{font-size:26px;letter-spacing:3px}
 	|#qr{display:block;width:200px;height:200px;margin:10px 0;image-rendering:pixelated;border:1px solid #dde3ea}
-	|table.tbl{display:block}
+	|form>button.wide{margin-top:16px}
+	|#who{margin:0 8px}
 	|@media(max-width:600px){
 	|main{margin:12px auto;padding:0 12px}
 	|.card{padding:14px}
 	|button{min-height:44px}
+	|table.tbl{display:block}
 	|table.tbl tr.hd{display:none}
 	|table.tbl tr.req{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid #e6ebf1}
 	|table.tbl tr.req td{border:0;padding:0}
@@ -879,6 +885,7 @@
 	|
 	|<section id='v-max' class='card' hidden>
 	|<h2>Вход через MAX</h2>
+	|<p class='sub'>Войдите без пароля через бота в мессенджере.</p>
 	|<a id='max-link' class='big' target='_blank' rel='noopener noreferrer'>Открыть MAX</a>
 	|<ol>
 	|<li>Откройте бота кнопкой выше. Если он запускается впервые, нажмите в нём «Начать».</li>
@@ -888,24 +895,26 @@
 	|<p class='muted' id='qr-note' hidden>Или наведите камеру телефона на QR-код: откроется бот в MAX.</p>
 	|<p class='muted' id='max-wait'>Ожидаем подтверждения. Ссылка действует 10 минут.</p>
 	|<div id='m-max'></div>
-	|<div class='row'><button type='button' class='sec' id='b-max-cancel'>Отмена</button></div>
+	|<button type='button' class='sec wide' id='b-max-cancel'>Отмена</button>
 	|</section>
 	|
 	|<section id='v-org' class='card' hidden>
 	|<h2>Ваша организация</h2>
+	|<p class='sub'>Укажите организацию, чтобы мы привязали ваши заявки к договору.</p>
 	|<form id='f-org'>
 	|<label for='o-name'>Название вашей организации</label><input id='o-name' autocomplete='organization' required maxlength='150' placeholder='Например: ООО Ромашка'>
-	|<div class='row'><button type='submit'>Продолжить</button></div>
+	|<button type='submit' class='wide'>Продолжить</button>
 	|</form>
 	|<div id='m-org'></div>
 	|</section>
 	|
 	|<section id='v-pass' class='card' hidden>
 	|<h2>Задайте пароль</h2>
+	|<p class='sub'>Почта подтверждена. Придумайте пароль для входа.</p>
 	|<form id='f-pass'>
 	|<label for='p1'>Пароль (не короче 8 символов)</label><input id='p1' type='password' autocomplete='new-password' required minlength='8' maxlength='100'>
 	|<label for='p2'>Повторите пароль</label><input id='p2' type='password' autocomplete='new-password' required minlength='8' maxlength='100'>
-	|<div class='row'><button type='submit'>Сохранить и войти</button></div>
+	|<button type='submit' class='wide'>Сохранить и войти</button>
 	|</form>
 	|<div id='m-pass'></div>
 	|</section>
@@ -920,7 +929,7 @@
 	|<form id='f-new'>
 	|<label for='n-subj'>Тема</label><input id='n-subj' required maxlength='150'>
 	|<label for='n-text'>Описание</label><textarea id='n-text' required maxlength='10000'></textarea>
-	|<div class='row'><button type='submit'>Отправить заявку</button></div>
+	|<button type='submit' class='wide'>Отправить заявку</button>
 	|</form>
 	|<div id='m-new'></div>
 	|</div>
@@ -931,7 +940,7 @@
 	|</section>
 	|
 	|<section id='v-det' class='card' hidden>
-	|<div class='row' style='margin:0 0 10px'><button class='sec' id='b-back'>&larr; К списку</button></div>
+	|<div style='margin:0 0 12px'><button class='link' id='b-back'>&larr; К списку заявок</button></div>
 	|<h2 id='d-title'></h2>
 	|<div class='muted' id='d-meta'></div>
 	|<p class='pre' id='d-text'></p>
@@ -941,7 +950,7 @@
 	|<h2>Ваш ответ</h2>
 	|<form id='f-reply'>
 	|<textarea id='rp-text' required maxlength='10000' placeholder='Напишите ответ по заявке'></textarea>
-	|<div class='row'><button type='submit'>Отправить ответ</button></div>
+	|<button type='submit' class='wide'>Отправить ответ</button>
 	|</form>
 	|<div id='m-reply'></div>
 	|</div>
