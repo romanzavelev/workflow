@@ -1069,18 +1069,18 @@
 	| api('POST','organization',{organization:$('o-name').value}).then(function(r){busy(f,false);
 	|  if(r.ok){showList()}else msg('m-org',r.data.message||'Не удалось сохранить организацию.')})};
 	|
+	|function applyMe(d){$('c-max').hidden=!!d.max;if(d.name)$('who').textContent=d.name}
 	|function loadMe(){
 	| return api('GET','me').then(function(r){
 	|  if(!r.ok)return null;
-	|  $('c-max').hidden=!!r.data.max;
-	|  if(r.data.name)$('who').textContent=r.data.name;
+	|  applyMe(r.data);
 	|  return r.data})
 	|}
 	|
 	|function statusEl(s,done){var c='st';if(done)c+=' done';else if(s==='Ответ отправлен')c+=' ans';return el('span',c,s)}
 	|
-	|function showList(){
-	| views('v-app');msg('m-new');loadMe();
+	|function showList(me){
+	| views('v-app');msg('m-new');if(me)applyMe(me);else loadMe();
 	| var box=$('list');clear(box);box.appendChild(el('p','muted','Загрузка...'));
 	| api('GET','requests').then(function(r){clear(box);
 	|  if(!r.ok){box.appendChild(el('div','msg',r.data.message||'Не удалось загрузить заявки.'));return}
@@ -1122,7 +1122,7 @@
 	|
 	|var q=new URLSearchParams(location.search);
 	|if(q.get('token')){setToken(null);views('v-pass')}
-	|else if(T){loadMe().then(function(me){if(me&&me.needOrganization){views('v-org')}else if(me){showList()}})}
+	|else if(T){loadMe().then(function(me){if(me&&me.needOrganization){views('v-org')}else if(me){showList(me)}})}
 	|else{showAuth()}
 	|})();
 	|</script>
