@@ -799,9 +799,9 @@
 	|button.sec{background:#e4e9f0;color:#1c2430}
 	|button:disabled{opacity:.6;cursor:default}
 	|.row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
-	|.tabs{display:flex;gap:8px;margin-bottom:12px}
-	|.tabs button{background:#e4e9f0;color:#1c2430}
-	|.tabs button.on{background:#1f4e8c;color:#fff}
+	|.tabs{display:flex;border-bottom:1px solid #dde3ea;margin:0 0 6px}
+	|.tabs button{flex:1;background:none;color:#5b6775;border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:600}
+	|.tabs button.on{color:#1f4e8c;border-bottom-color:#1f4e8c}
 	|.msg{margin-top:12px;padding:9px 12px;border-radius:6px;background:#fdeaea;color:#8a1c1c}
 	|.msg.ok{background:#e6f4ea;color:#1b5e20}
 	|table{width:100%;border-collapse:collapse}
@@ -820,7 +820,14 @@
 	|[hidden]{display:none!important}
 	|header a{color:#fff;opacity:.9;font-size:14px;margin-right:14px;text-decoration:underline}
 	|header{flex-wrap:wrap}
-	|.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:12px 0 0}
+	|.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:0}
+	|.opts{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:14px 0 18px}
+	|button.wide{width:100%;min-height:46px;font-weight:600}
+	|button.link{min-height:0;font-size:14px}
+	|.or{display:flex;align-items:center;gap:12px;color:#5b6775;font-size:13px;margin:18px 0}
+	|.or:before,.or:after{content:'';flex:1;border-top:1px solid #e0e6ee}
+	|.sub{margin:0 0 14px;color:#5b6775}
+	|#v-auth,#v-pass,#v-org{max-width:440px;margin-left:auto;margin-right:auto}
 	|a.big{display:block;text-align:center;padding:14px 16px;border-radius:8px;background:#1f4e8c;color:#fff;font-size:17px;text-decoration:none;margin:4px 0 12px}
 	|.code{font-size:26px;letter-spacing:3px}
 	|#qr{display:block;width:200px;height:200px;margin:10px 0;image-rendering:pixelated;border:1px solid #dde3ea}
@@ -849,21 +856,24 @@
 	|<main>
 	|
 	|<section id='v-auth' class='card' hidden>
+	|<h2>Личный кабинет клиента</h2>
+	|<p class='sub'>Отправляйте заявки в поддержку и следите за их статусом.</p>
 	|<div class='tabs'><button id='t-login' class='on'>Вход</button><button id='t-reg'>Регистрация</button></div>
-	|<label class='chk' id='rem-row'><input type='checkbox' id='l-rem'> Запомнить меня на этом устройстве (30 дней)</label>
 	|<form id='f-login'>
 	|<label for='l-email'>Электронная почта</label><input id='l-email' type='email' autocomplete='username' required maxlength='100'>
 	|<label for='l-pass'>Пароль</label><input id='l-pass' type='password' autocomplete='current-password' required maxlength='100'>
-	|<div class='row'><button type='submit'>Войти</button><button type='button' class='link' id='b-forgot'>Забыли пароль?</button></div>
+	|<div class='opts'><label class='chk' id='rem-row'><input type='checkbox' id='l-rem'> Запомнить меня (30 дней)</label><button type='button' class='link' id='b-forgot'>Забыли пароль?</button></div>
+	|<button type='submit' class='wide'>Войти</button>
 	|</form>
 	|<form id='f-reg' hidden>
 	|<label for='r-name'>Ваше имя</label><input id='r-name' autocomplete='name' required maxlength='100'>
 	|<label for='r-email'>Электронная почта (будет вашим логином)</label><input id='r-email' type='email' autocomplete='email' required maxlength='100'>
 	|<label for='r-org'>Название вашей организации</label><input id='r-org' autocomplete='organization' required maxlength='150' placeholder='Например: ООО Ромашка'>
 	|<p class='muted'>Мы отправим на этот адрес письмо со ссылкой. По ней вы подтвердите почту и зададите пароль. Если эта почта уже зарегистрирована, в письме будет ссылка для нового пароля, а все ваши заявки сохранятся.</p>
-	|<div class='row'><button type='submit'>Зарегистрироваться</button></div>
+	|<button type='submit' class='wide'>Зарегистрироваться</button>
 	|</form>
-	|<div class='row'><button type='button' class='sec' id='b-max'>Войти через MAX</button></div>
+	|<div class='or'>или</div>
+	|<button type='button' class='sec wide' id='b-max'>Войти через MAX</button>
 	|<div id='m-auth'></div>
 	|</section>
 	|
@@ -971,8 +981,8 @@
 	|function enter(d,rem){setToken(d.token,d.name,rem);if(d.needOrganization){views('v-org')}else{showList()}}
 	|
 	|function showAuth(){views('v-auth')}
-	|$('t-login').onclick=function(){$('t-login').className='on';$('t-reg').className='';$('f-login').hidden=false;$('f-reg').hidden=true;$('rem-row').hidden=false;msg('m-auth')};
-	|$('t-reg').onclick=function(){$('t-reg').className='on';$('t-login').className='';$('f-login').hidden=true;$('f-reg').hidden=false;$('rem-row').hidden=true;msg('m-auth')};
+	|$('t-login').onclick=function(){$('t-login').className='on';$('t-reg').className='';$('f-login').hidden=false;$('f-reg').hidden=true;msg('m-auth')};
+	|$('t-reg').onclick=function(){$('t-reg').className='on';$('t-login').className='';$('f-login').hidden=true;$('f-reg').hidden=false;msg('m-auth')};
 	|$('b-forgot').onclick=function(){
 	|var em=$('l-email').value.trim();
 	|if(!em){msg('m-auth','Введите почту в поле выше, затем нажмите «Забыли пароль?».');$('l-email').focus();return}
