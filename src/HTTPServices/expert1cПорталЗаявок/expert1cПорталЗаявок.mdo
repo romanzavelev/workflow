@@ -251,4 +251,21 @@
       <handler>ВыходPOST</handler>
     </methods>
   </urlTemplates>
+  <urlTemplates uuid="6f0c7b1e-3a52-4d8e-9c41-2b7e5d0a8f13">
+    <name>Восстановление</name>
+    <synonym>
+      <key>ru</key>
+      <value>Восстановление пароля</value>
+    </synonym>
+    <template>/api/forgot</template>
+    <methods uuid="a91d4c67-5e08-4b2f-8d36-1c7f0e9b2a54">
+      <name>POST</name>
+      <synonym>
+        <key>ru</key>
+        <value>POST</value>
+      </synonym>
+      <httpMethod>POST</httpMethod>
+      <handler>ВосстановлениеPOST</handler>
+    </methods>
+  </urlTemplates>
 </mdclass:HTTPService>

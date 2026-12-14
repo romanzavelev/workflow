@@ -860,7 +860,7 @@
 	|<label for='r-name'>Ваше имя</label><input id='r-name' autocomplete='name' required maxlength='100'>
 	|<label for='r-email'>Электронная почта (будет вашим логином)</label><input id='r-email' type='email' autocomplete='email' required maxlength='100'>
 	|<label for='r-org'>Название вашей организации</label><input id='r-org' autocomplete='organization' required maxlength='150' placeholder='Например: ООО Ромашка'>
-	|<p class='muted'>Мы отправим на этот адрес письмо со ссылкой. По ней вы подтвердите почту и зададите пароль.</p>
+	|<p class='muted'>Мы отправим на этот адрес письмо со ссылкой. По ней вы подтвердите почту и зададите пароль. Если эта почта уже зарегистрирована, в письме будет ссылка для нового пароля, а все ваши заявки сохранятся.</p>
 	|<div class='row'><button type='submit'>Зарегистрироваться</button></div>
 	|</form>
 	|<div class='row'><button type='button' class='sec' id='b-max'>Войти через MAX</button></div>
@@ -973,7 +973,11 @@
 	|function showAuth(){views('v-auth')}
 	|$('t-login').onclick=function(){$('t-login').className='on';$('t-reg').className='';$('f-login').hidden=false;$('f-reg').hidden=true;$('rem-row').hidden=false;msg('m-auth')};
 	|$('t-reg').onclick=function(){$('t-reg').className='on';$('t-login').className='';$('f-login').hidden=true;$('f-reg').hidden=false;$('rem-row').hidden=true;msg('m-auth')};
-	|$('b-forgot').onclick=function(){$('t-reg').click();$('r-email').value=$('l-email').value;msg('m-auth','Введите имя и почту: мы вышлем ссылку для установки нового пароля.',true)};
+	|$('b-forgot').onclick=function(){
+	|var em=$('l-email').value.trim();
+	|if(!em){msg('m-auth','Введите почту в поле выше, затем нажмите «Забыли пароль?».');$('l-email').focus();return}
+	|var b=this;b.disabled=true;
+	|api('POST','forgot',{email:em}).then(function(r){b.disabled=false;msg('m-auth',r.data.message||'Не удалось отправить письмо.',r.ok)})};
 	|
 	|$('f-login').onsubmit=function(e){e.preventDefault();var f=this;busy(f,true);
 	| var rm=remember();
